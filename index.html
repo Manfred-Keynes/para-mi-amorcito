@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amorcito ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header romántico */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeInDown 1s ease-in;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            color: #d63031;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        .header p {
+            font-size: 1.5em;
+            color: #2d3436;
+            font-style: italic;
+        }
+
+        /* Contador de tiempo */
+        .time-together {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 700px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .time-together h2 {
+            color: #d63031;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .time-together .months {
+            font-size: 4em;
+            color: #ff7675;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .counter-detail {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .counter-item {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .counter-item .number {
+            font-size: 2em;
+            font-weight: bold;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .counter-item .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Sección de frases */
+        .phrases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .phrase-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-in forwards;
+        }
+
+        .phrase-card:nth-child(1) { animation-delay: 0.2s; }
+        .phrase-card:nth-child(2) { animation-delay: 0.4s; }
+        .phrase-card:nth-child(3) { animation-delay: 0.6s; }
+        .phrase-card:nth-child(4) { animation-delay: 0.8s; }
+        .phrase-card:nth-child(5) { animation-delay: 1s; }
+        .phrase-card:nth-child(6) { animation-delay: 1.2s; }
+
+        .phrase-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .phrase-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .phrase-card h3 {
+            color: #d63031;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .phrase-card p {
+            color: #636e72;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+
+        /* Galería de fotos */
+        .gallery {
+            margin: 60px 0;
+        }
+
+        .gallery h2 {
+            text-align: center;
+            color: #2d3436;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            aspect-ratio: 1;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+
+        <!-- Foto destacada -->
+        .featured-photo {
+            margin: 60px auto;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .featured-photo h2 {
+            color: #2d3436;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .photo-frame {
+            position: relative;
+            border: 15px solid white;
+            border-radius: 10px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05) rotate(1deg);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder-single {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: white;
+            font-size: 1.5em;
+            padding: 40px;
+        }
+
+        .photo-placeholder-single .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .photo-caption {
+            margin-top: 20px;
+            font-style: italic;
+            color: #636e72;
+            font-size: 1.2em;
+        }
+
+        /* Cuponera de citas */
+        .coupon-section {
+            margin: 80px auto;
+            max-width: 1100px;
+            position: relative;
+        }
+
+        .coupon-section h2 {
+            text-align: center;
+            color: #2d3436;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .coupon-section p {
+            text-align: center;
+            color: #636e72;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .coupons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .coupon-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 3px dashed #ddd;
+            animation: fadeInUp 0.6s ease-in forwards;
+            opacity: 0;
+        }
+
+        .coupon-card:nth-child(1) { animation-delay: 0.1s; }
+        .coupon-card:nth-child(2) { animation-delay: 0.2s; }
+        .coupon-card:nth-child(3) { animation-delay: 0.3s; }
+        .coupon-card:nth-child(4) { animation-delay: 0.4s; }
+        .coupon-card:nth-child(5) { animation-delay: 0.5s; }
+        .coupon-card:nth-child(6) { animation-delay: 0.6s; }
+        .coupon-card:nth-child(7) { animation-delay: 0.7s; }
+
+        .coupon-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+
+        .coupon-card:hover::before {
+            left: 100%;
+        }
+
+        .coupon-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(214, 48, 49, 0.3);
+            border-color: #d63031;
+        }
+
+        .coupon-card.selected {
+            border-color: #d63031;
+            background: linear-gradient(135deg, #fff5f5, #ffe8e8);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(214, 48, 49, 0.4);
+        }
+
+        .coupon-icon {
+            font-size: 3.5em;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .coupon-title {
+            color: #d63031;
+            font-size: 1.4em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .coupon-subtitle {
+            color: #636e72;
+            text-align: center;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+
+        .coupon-code {
+            background: #f8f9fa;
+            padding: 8px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            color: #d63031;
+            font-weight: bold;
+            border: 1px dashed #d63031;
+        }
+
+        /* Modal de calendario */
+        .calendar-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .calendar-modal.active {
+            display: flex;
+        }
+
+        .calendar-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .calendar-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #636e72;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-close:hover {
+            color: #d63031;
+            transform: rotate(90deg);
+        }
+
+        .calendar-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .calendar-header h3 {
+            color: #d63031;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .calendar-message {
+            background: linear-gradient(135deg, #fff5f5, #ffe8e8);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-left: 4px solid #d63031;
+        }
+
+        .calendar-message p {
+            color: #2d3436;
+            font-size: 1.1em;
+            margin: 0;
+            font-style: italic;
+        }
+
+        .date-time-inputs {
+            margin: 30px 0;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #2d3436;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #d63031;
+            box-shadow: 0 0 0 3px rgba(214, 48, 49, 0.1);
+        }
+
+        .confirm-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #d63031, #ff7675);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(214, 48, 49, 0.4);
+        }
+
+        .confirm-btn:active {
+            transform: translateY(0);
+        }
+
+        .confirm-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .selected-coupon-display {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #d63031;
+            text-align: center;
+        }
+
+        .selected-coupon-display .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .selected-coupon-display .title {
+            color: #d63031;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        /* Razones de amor */
+        .love-reasons {
+            margin: 80px auto;
+            max-width: 1000px;
+        }
+
+        .love-reasons h2 {
+            text-align: center;
+            color: #2d3436;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        /* Contenedor scrollable para las razones */
+        .reasons-container {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            margin: 20px 0;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .reasons-container:hover {
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+        }
+
+        .reasons-scroll-wrapper {
+            max-height: 600px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 10px;
+            position: relative;
+        }
+
+        /* Efectos de fade arriba y abajo */
+        .reasons-scroll-wrapper::before {
+            content: '';
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(to bottom, white, transparent);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .reasons-scroll-wrapper::after {
+            content: '';
+            position: sticky;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(to top, white, transparent);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 10px 5px;
+        }
+
+        /* Scrollbar personalizado elegante */
+        .reasons-scroll-wrapper::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .reasons-scroll-wrapper::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .reasons-scroll-wrapper::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #d63031, #ff7675);
+            border-radius: 10px;
+            border: 2px solid #f1f1f1;
+        }
+
+        .reasons-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+        }
+
+        /* Para Firefox */
+        .reasons-scroll-wrapper {
+            scrollbar-width: thin;
+            scrollbar-color: #d63031 #f1f1f1;
+        }
+
+        /* Indicador de scroll */
+        .scroll-indicator {
+            text-align: center;
+            padding: 15px;
+            color: #636e72;
+            font-style: italic;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator.hidden {
+            display: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Badge de estado del contenedor */
+        .container-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: linear-gradient(135deg, #d63031, #ff7675);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(214, 48, 49, 0.4);
+            z-index: 20;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .reason-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in forwards;
+        }
+
+        .reason-item:hover {
+            transform: translateY(-5px) rotate(2deg);
+            box-shadow: 0 10px 25px rgba(214, 48, 49, 0.3);
+            background: linear-gradient(135deg, #fff5f5, #ffe8e8);
+        }
+
+        .reason-item .number {
+            font-size: 2em;
+            color: #d63031;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .reason-item .text {
+            color: #2d3436;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+
+        .load-more-btn {
+            display: block;
+            margin: 30px auto;
+            background: linear-gradient(135deg, #d63031, #ff7675);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .load-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .reason-counter {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 999;
+            font-weight: bold;
+            color: #d63031;
+            font-size: 1.1em;
+            display: none;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .reason-counter.show {
+            display: block;
+        }
+
+        .reason-counter .emoji {
+            font-size: 1.5em;
+            margin-right: 5px;
+        }
+
+        /* Reproductor de música */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .music-player:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .music-player.playing {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 10px 30px rgba(214, 48, 49, 0.3); }
+            50% { box-shadow: 0 10px 40px rgba(214, 48, 49, 0.6); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Modal de fotos */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            animation: zoomIn 0.3s ease;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.2) rotate(90deg);
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Botón de mensaje aleatorio */
+        .random-message-btn {
+            background: linear-gradient(135deg, #d63031, #ff7675);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .random-message-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .random-message-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Mensaje emergente */
+        .popup-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 3000;
+            text-align: center;
+            max-width: 500px;
+            transition: transform 0.3s ease;
+        }
+
+        .popup-message.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .popup-message h3 {
+            color: #d63031;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .popup-message p {
+            color: #2d3436;
+            font-size: 1.3em;
+            line-height: 1.6;
+        }
+
+        .popup-message .close-popup {
+            margin-top: 20px;
+            background: #d63031;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        /* Efecto de escritura */
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #d63031;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #d63031; }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #d63031;
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 999;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mensaje final */
+        .final-message {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .final-message h2 {
+            color: #d63031;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .final-message p {
+            color: #2d3436;
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-style: italic;
+            font-size: 1.5em;
+            color: #d63031;
+        }
+
+        /* Corazones flotantes */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: rgba(255, 105, 180, 0.3);
+            animation: float 15s linear infinite;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .header p {
+                font-size: 1.2em;
+            }
+
+            .time-together .months {
+                font-size: 3em;
+            }
+
+            .counter-detail {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .phrases {
+                grid-template-columns: 1fr;
+            }
+
+            .final-message {
+                padding: 30px;
+            }
+
+            .music-player {
+                bottom: 20px;
+                right: 20px;
+                padding: 15px;
+            }
+
+            /* Coupon section responsive */
+            .coupon-section h2 {
+                font-size: 2em;
+            }
+
+            .coupons-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .coupon-card {
+                padding: 20px;
+            }
+
+            .coupon-icon {
+                font-size: 2.5em;
+            }
+
+            .coupon-title {
+                font-size: 1.2em;
+            }
+
+            /* Calendar modal responsive */
+            .calendar-content {
+                padding: 25px;
+                width: 95%;
+            }
+
+            .calendar-header h3 {
+                font-size: 1.5em;
+            }
+
+            .calendar-message p {
+                font-size: 1em;
+            }
+
+            .input-group label {
+                font-size: 1em;
+            }
+
+            .input-group input {
+                padding: 10px;
+            }
+
+            .confirm-btn {
+                font-size: 1.1em;
+                padding: 12px;
+            }
+
+            /* Featured photo responsive */
+            .featured-photo h2 {
+                font-size: 2em;
+            }
+
+            .photo-placeholder-single {
+                font-size: 1.2em;
+                padding: 30px;
+            }
+
+            .photo-placeholder-single .icon {
+                font-size: 3em;
+            }
+
+            /* Love reasons responsive */
+            .love-reasons h2 {
+                font-size: 2em;
+            }
+
+            .reasons-container {
+                padding: 20px;
+            }
+
+            .reasons-scroll-wrapper {
+                max-height: 500px;
+            }
+
+            .reasons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 10px;
+            }
+
+            .reason-item {
+                padding: 15px;
+            }
+
+            .reason-item .number {
+                font-size: 1.5em;
+            }
+
+            .reason-item .text {
+                font-size: 0.85em;
+            }
+
+            .scroll-indicator {
+                font-size: 0.9em;
+                padding: 10px;
+            }
+
+            .container-badge {
+                font-size: 0.75em;
+                padding: 6px 15px;
+                right: 20px;
+            }
+
+            /* Reason counter responsive */
+            .reason-counter {
+                bottom: 80px;
+                right: 20px;
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts-container"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>❤️ Para Ti, A N O R C I T O ❤️</h1>
+            <p>"Cada momento a tu lado es un regalo"</p>
+        </div>
+
+        <!-- Contador de tiempo juntos -->
+        <div class="time-together">
+            <h2>Llevamos Juntos...</h2>
+            <div class="months">8 Meses</div>
+            <p>De amor, risas, complicidad y felicidad</p>
+            <div class="counter-detail">
+                <div class="counter-item">
+                    <span class="number" id="days">0</span>
+                    <span class="label">Días</span>
+                </div>
+                <div class="counter-item">
+                    <span class="number" id="hours">0</span>
+                    <span class="label">Horas</span>
+                </div>
+                <div class="counter-item">
+                    <span class="number" id="minutes">0</span>
+                    <span class="label">Minutos</span>
+                </div>
+                <div class="counter-item">
+                    <span class="number" id="seconds">0</span>
+                    <span class="label">Segundos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón de mensaje aleatorio -->
+        <button class="random-message-btn" onclick="showRandomMessage()">
+            💌 Mensaje Sorpresa para Ti 💌
+        </button>
+
+        <!-- Frases de amor -->
+        <div class="phrases">
+            <div class="phrase-card reveal">
+                <div class="icon">🌟</div>
+                <h3>Tu Luz</h3>
+                <p>Gracias por iluminar mis días con tu sonrisa. Eres la estrella que guía mi camino y llena mi vida de brillo y esperanza.</p>
+            </div>
+
+            <div class="phrase-card reveal">
+                <div class="icon">💝</div>
+                <h3>Mi Apoyo</h3>
+                <p>En cada momento difícil, has estado ahí para mí. Tu amor y apoyo incondicional me dan la fuerza para seguir adelante cada día.</p>
+            </div>
+
+            <div class="phrase-card reveal">
+                <div class="icon">🌹</div>
+                <h3>Mi Inspiración</h3>
+                <p>Me inspiras a ser mejor persona. Tu bondad, tu paciencia y tu amor me motivan a crecer y a amar sin límites.</p>
+            </div>
+
+            <div class="phrase-card reveal">
+                <div class="icon">🎵</div>
+                <h3>Mi Melodía</h3>
+                <p>Contigo cada día es una canción hermosa. Tu risa es mi melodía favorita y tu voz el sonido que calma mi alma.</p>
+            </div>
+
+            <div class="phrase-card reveal">
+                <div class="icon">🌈</div>
+                <h3>Mi Alegría</h3>
+                <p>Has traído colores a mi vida que nunca imaginé. Cada momento contigo es una aventura llena de alegría y amor verdadero.</p>
+            </div>
+
+            <div class="phrase-card reveal">
+                <div class="icon">🏡</div>
+                <h3>Mi Hogar</h3>
+                <p>No importa dónde estemos, a tu lado me siento en casa. Tu abrazo es mi lugar favorito en el mundo entero.</p>
+            </div>
+        </div>
+
+      <!-- Foto destacada -->
+        <!-- Foto destacada -->
+        <div class="featured-photo reveal">
+            <h2>💕 Nuestra Foto Especial 💕</h2>
+            <div class="photo-frame" onclick="openPhotoModal()">
+                <div class="photo-placeholder-single">
+                    <div class="icon">📸</div>
+                    <div>Haz click para ver nuestra foto favorita</div>
+                    <small style="font-size: 0.6em; margin-top: 10px; opacity: 0.8;">
+                        
+                    </small>
+                </div>
+            </div>
+            <p class="photo-caption">"Este momento quedará por siempre en mi corazón"</p>
+        </div>
+
+        <!-- Cuponera de citas -->
+        <div class="coupon-section reveal">
+            <h2>🎫 Cupones de Amor 🎫</h2>
+            <p>Elige tu cupón favorito y planifiquemos juntos un momento especial ✨</p>
+            
+            <div class="coupons-grid">
+                <div class="coupon-card" onclick="selectCoupon('abrazo', '🤗', 'Cupón para un Abrazo', 'Un abrazo sincero, cálido y reconfortante cuando más lo necesites')">
+                    <div class="coupon-icon">🤗</div>
+                    <div class="coupon-title">Cupón para un Abrazo</div>
+                    <div class="coupon-subtitle">Un abrazo sincero, cálido y reconfortante cuando más lo necesites</div>
+                    <div class="coupon-code">ABRAZO-2024</div>
+                </div>
+
+                <div class="coupon-card" onclick="selectCoupon('cena', '🍽️', 'Cupón para una Cena', 'Una cena romántica en tu lugar favorito o cocinada con amor')">
+                    <div class="coupon-icon">🍽️</div>
+                    <div class="coupon-title">Cupón para una Cena</div>
+                    <div class="coupon-subtitle">Una cena romántica en tu lugar favorito o cocinada con amor</div>
+                    <div class="coupon-code">CENA-2024</div>
+                </div>
+
+                <div class="coupon-card" onclick="selectCoupon('intimidad', '🔥', 'Cupón de Momento Privado', 'Un espacio solo nuestro, sin relojes ni interrupciones... solo tú y yo')">
+                    <div class="coupon-icon">🔥</div>
+                    <div class="coupon-title">Cupón de Momento Privado</div>
+                    <div class="coupon-subtitle">Un espacio solo nuestro, sin relojes ni interrupciones... solo tú y yo</div>
+                    <div class="coupon-code">AMOR-2024</div>
+                </div>
+
+                <div class="coupon-card" onclick="selectCoupon('irtra', '🎢', 'Cupón para Ir al Irtra', 'Un día de diversión y risas en el parque de atracciones')">
+                    <div class="coupon-icon">🎢</div>
+                    <div class="coupon-title">Cupón para Ir al Irtra</div>
+                    <div class="coupon-subtitle">Un día de diversión y risas en el parque de atracciones</div>
+                    <div class="coupon-code">IRTRA-2024</div>
+                </div>
+
+                <div class="coupon-card" onclick="selectCoupon('picnic', '🧺', 'Cupón para un Picnic', 'Una tarde al aire libre con comida deliciosa y buena compañía')">
+                    <div class="coupon-icon">🧺</div>
+                    <div class="coupon-title">Cupón para un Picnic</div>
+                    <div class="coupon-subtitle">Una tarde al aire libre con comida deliciosa y buena compañía</div>
+                    <div class="coupon-code">PICNIC-2024</div>
+                </div>
+
+                <div class="coupon-card" onclick="selectCoupon('viaje', '🚗', 'Cupón Viaje en Carretera', 'Una aventura por carretera, descubriendo nuevos lugares juntos')">
+                    <div class="coupon-icon">🚗</div>
+                    <div class="coupon-title">Cupón Viaje en Carretera</div>
+                    <div class="coupon-subtitle">Una aventura por carretera, descubriendo nuevos lugares juntos</div>
+                    <div class="coupon-code">VIAJE-2024</div>
+                </div>
+
+                <div class="coupon-card" onclick="selectCoupon('peliculas', '🎬', 'Cupón Tarde de Películas', 'Maratón de películas con palomitas, cobijas y muchos abrazos')">
+                    <div class="coupon-icon">🎬</div>
+                    <div class="coupon-title">Cupón Tarde de Películas</div>
+                    <div class="coupon-subtitle">Maratón de películas con palomitas, cobijas y muchos abrazos</div>
+                    <div class="coupon-code">CINE-2024</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Razones por las que te amo -->
+        <div class="love-reasons reveal">
+            <h2>💖 Razones por las que Te Amo 💖</h2>
+            <p style="text-align: center; color: #636e72; font-size: 1.2em; margin-bottom: 30px; font-style: italic;">
+                Hay tantas razones que perdí la cuenta... así que aquí están algunas (y puedo generar infinitas más) ✨
+            </p>
+            
+            <div class="reasons-container">
+                <div class="container-badge" id="containerBadge">
+                    📜 Caja de Razones
+                </div>
+                <div class="scroll-indicator" id="scrollIndicator">
+                    👇 Desplázate para ver más razones 👇
+                </div>
+                <div class="reasons-scroll-wrapper" id="reasonsScrollWrapper">
+                    <div class="reasons-grid" id="reasonsGrid"></div>
+                </div>
+            </div>
+            
+            <button class="load-more-btn" onclick="loadMoreReasons()">Ver Más Razones ❤️</button>
+        </div>
+
+        <!-- Mensaje final -->
+        <div class="final-message reveal">
+            <h2>Gracias por Estos 8 Meses Maravillosos</h2>
+            <p>
+                Cada día a tu lado es un regalo que atesoro en mi corazón. 
+                Gracias por tu paciencia, por tu amor incondicional, por tus abrazos 
+                que curan cualquier mal día, por tus palabras de aliento cuando más 
+                las necesito.
+            </p>
+            <p>
+                Gracias por ser mi compañera de vida, mi mejor amiga, mi confidente, 
+                mi amor verdadero. Por compartir tus sueños conmigo y permitirme ser 
+                parte de tu historia.
+            </p>
+            <p>
+                Estos 8 meses han sido solo el comienzo de una hermosa aventura. 
+                Estoy emocionado por todos los momentos que nos quedan por vivir juntos, 
+                por todas las sonrisas, los abrazos, las aventuras y los sueños por cumplir.
+            </p>
+            <p>
+                <strong>Te amo hoy, mañana y siempre. ❤️</strong>
+            </p>
+            <div class="signature">Con todo mi amor 💕</div>
+        </div>
+    </div>
+
+    <!-- Reproductor de música -->
+    <div class="music-player" onclick="toggleMusic()" title="Música romántica">
+        <span id="music-icon">🎵</span>
+    </div>
+
+    <!-- Contador de razones -->
+    <div class="reason-counter" id="reasonCounter">
+        <span class="emoji">💕</span>
+        <span id="counterText">0 razones</span>
+    </div>
+
+    <!-- Modal para fotos -->
+    <div class="modal" id="photoModal" onclick="closeModal()">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalImage"></div>
+        </div>
+    </div>
+
+    <!-- Modal de calendario para cupones -->
+    <div class="calendar-modal" id="calendarModal">
+        <div class="calendar-content" onclick="event.stopPropagation()">
+            <span class="calendar-close" onclick="closeCalendarModal()">&times;</span>
+            
+            <div class="calendar-header">
+                <h3>📅 Planifiquemos Nuestra Cita 📅</h3>
+            </div>
+
+            <div class="selected-coupon-display" id="selectedCouponDisplay">
+                <div class="icon" id="couponIcon">🎫</div>
+                <div class="title" id="couponTitle">Cupón Seleccionado</div>
+            </div>
+
+            <div class="calendar-message">
+                <p>💕 Sé que tu agenda siempre está llena, por eso mejor planifiquemos juntos este momento especial 💕</p>
+            </div>
+
+            <div class="date-time-inputs">
+                <div class="input-group">
+                    <label for="dateInput">📆 ¿Qué día te viene bien?</label>
+                    <input type="date" id="dateInput" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="timeInput">⏰ ¿A qué hora?</label>
+                    <input type="time" id="timeInput" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="notesInput">💭 Notas adicionales (opcional)</label>
+                    <input type="text" id="notesInput" placeholder="Ej: Prefiero en la tarde, tengo reunión antes...">
+                </div>
+            </div>
+
+            <button class="confirm-btn" onclick="confirmDate()">
+                💌 Confirmar y Enviar 💌
+            </button>
+        </div>
+    </div>
+
+    <!-- Mensaje emergente -->
+    <div class="popup-message" id="popupMessage">
+        <h3>💕</h3>
+        <p id="messageText"></p>
+        <button class="close-popup" onclick="closePopup()">Cerrar</button>
+    </div>
+
+    <script>
+        // ==================== CONFIGURACIÓN ====================
+        // Fecha de inicio de la relación (ajusta esto a tu fecha real)
+        const startDate = new Date('2024-03-14T00:00:00'); // Cambia esta fecha
+
+        // ==================== CONFIGURACIÓN DE GOOGLE APPS SCRIPT ====================
+        // 
+        // ✅ CONFIGURACIÓN COMPLETADA
+        
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxACRyjLPR1O5_Tr3654Fw26YkRfrAq_SkhJmwh5NWtl5UOJjPbJSRnZUpXjqIjVOfv/exec';
+        
+        // CONFIGURACIÓN DE CORREOS:
+        
+        const emailOrganizador = 'mfer14211@gmail.com';  // TU correo (organizador de eventos)
+        const emailInvitado = 'todos.codificamos@gmail.com';     // 👈 PARA PRUEBAS (usa tu correo)
+        // PRODUCCIÓN: Cambia a 'correo_de_tu_novia@gmail.com' cuando termines pruebas
+        
+        
+        // ==================== CÓMO FUNCIONA ====================
+        // 1. Tu novia llena el formulario (cupón, fecha, hora, notas)
+        // 2. Click en "Confirmar y Enviar"
+        // 3. Se envía la información a tu Google Apps Script
+        // 4. El script crea el evento en TU calendario (como organizador)
+        // 5. Google Calendar envía AUTOMÁTICAMENTE la invitación a emailInvitado
+        // 6. Ella recibe el correo con botones Yes/Maybe/No
+        // 7. ¡Listo! Sin pasos adicionales
+        
+        // Mensajes aleatorios de amor
+        const loveMessages = [
+            "Eres la razón por la que sonrío cada mañana ☀️",
+            "Tu amor es el mejor regalo que la vida me ha dado 🎁",
+            "Contigo, cada momento es especial y único 💫",
+            "Eres mi persona favorita en todo el universo 🌍",
+            "Tu risa es la melodía más hermosa que existe 🎶",
+            "Gracias por elegirme y amarme como lo haces 💝",
+            "Eres mi hogar, mi paz, mi felicidad 🏡",
+            "No imagino mi vida sin ti a mi lado 💑",
+            "Cada día te amo más que ayer 📈",
+            "Eres perfecta tal como eres ✨",
+            "Tu abrazo es mi lugar favorito en el mundo 🤗",
+            "Gracias por ser mi compañera de aventuras 🗺️",
+            "Contigo quiero construir todos mis sueños 🌈",
+            "Eres la mejor decisión que he tomado ❤️",
+            "Tu amor me hace ser mejor persona cada día 🌟"
+        ];
+
+        // ==================== CONTADOR EN TIEMPO REAL ====================
+        function updateCounter() {
+            const now = new Date();
+            const difference = now - startDate;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            // Animación de números
+            animateNumber('days', days);
+            animateNumber('hours', hours);
+            animateNumber('minutes', minutes);
+            animateNumber('seconds', seconds);
+        }
+
+        function animateNumber(id, targetValue) {
+            const element = document.getElementById(id);
+            const currentValue = parseInt(element.textContent) || 0;
+            
+            if (currentValue !== targetValue) {
+                element.textContent = targetValue;
+                element.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    element.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }
+
+        // Actualizar contador cada segundo
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // ==================== CORAZONES FLOTANTES ====================
+        function createHeart() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            const hearts = ['❤️', '💕', '💖', '💗', '💝', '💞'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.fontSize = (Math.random() * 1.5 + 1) + 'em';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 20000);
+        }
+
+        setInterval(createHeart, 2000);
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createHeart, i * 400);
+        }
+
+        // ==================== CONFETTI ====================
+        function createConfetti(x, y) {
+            const colors = ['#d63031', '#ff7675', '#ff9ff3', '#ffeaa7', '#74b9ff'];
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = x + 'px';
+                confetti.style.top = y + 'px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Confetti en clics
+        document.addEventListener('click', (e) => {
+            if (Math.random() > 0.7) { // 30% de probabilidad
+                createConfetti(e.clientX, e.clientY);
+            }
+        });
+
+        // ==================== MENSAJES ALEATORIOS ====================
+        function showRandomMessage() {
+            const popup = document.getElementById('popupMessage');
+            const messageText = document.getElementById('messageText');
+            
+            const randomMessage = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+            messageText.textContent = randomMessage;
+            
+            popup.classList.add('show');
+            createConfetti(window.innerWidth / 2, window.innerHeight / 2);
+        }
+
+        function closePopup() {
+            const popup = document.getElementById('popupMessage');
+            popup.classList.remove('show');
+        }
+
+        // ==================== REPRODUCTOR DE MÚSICA ====================
+        let musicPlaying = false;
+        let audioContext = null;
+        let oscillator = null;
+
+        function toggleMusic() {
+            const musicPlayer = document.querySelector('.music-player');
+            const musicIcon = document.getElementById('music-icon');
+            
+            musicPlaying = !musicPlaying;
+            
+            if (musicPlaying) {
+                musicPlayer.classList.add('playing');
+                musicIcon.textContent = '🎵';
+                playTone();
+                showNotification('🎵 Música activada');
+            } else {
+                musicPlayer.classList.remove('playing');
+                musicIcon.textContent = '🎵';
+                stopTone();
+                showNotification('⏸️ Música pausada');
+            }
+        }
+
+        function playTone() {
+            // Simulación simple de música (puedes reemplazar con audio real)
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function stopTone() {
+            if (oscillator) {
+                oscillator.stop();
+                oscillator = null;
+            }
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        // ==================== MODAL DE FOTOS ====================
+        const photoItems = document.querySelectorAll('.photo-item');
+        photoItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                openModal(index);
+            });
+        });
+
+       function openPhotoModal() {
+    const modal = document.getElementById('photoModal');
+    const modalImage = document.getElementById('modalImage');
+    
+    modalImage.innerHTML = `
+        <img src="img/camera-icon.jpeg" 
+             alt="Nuestra foto especial" 
+             style="max-width: 90%; 
+                    max-height: 80vh; 
+                    border-radius: 15px; 
+                    box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+    `;
+    
+    modal.classList.add('active');
+    createConfetti(window.innerWidth / 2, window.innerHeight / 2);
+}
+        function openModal(index) {
+            const modal = document.getElementById('photoModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            const messages = [
+                '💕 Nuestra primera foto juntos',
+                '✨ Ese día especial que nunca olvidaré',
+                '😄 Risas y complicidad',
+                '🌍 Aventuras que vivimos juntos',
+                '⭐ Momentos que atesoro en mi corazón',
+                '💖 Nuestro amor verdadero'
+            ];
+            
+            modalImage.innerHTML = `
+                <div style="background: linear-gradient(45deg, #ff9a9e, #fad0c4); 
+                            padding: 100px; 
+                            border-radius: 15px; 
+                            color: white; 
+                            font-size: 1.5em;
+                            text-align: center;">
+                    ${messages[index]}
+                    <br><br>
+                    <small style="font-size: 0.7em; opacity: 0.8;">
+                        (Aquí irá tu foto ${index + 1})
+                    </small>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            createConfetti(window.innerWidth / 2, window.innerHeight / 2);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('photoModal');
+            modal.classList.remove('active');
+        }
+
+        // ==================== RAZONES POR LAS QUE TE AMO ====================
+        // Razones principales (las primeras que se muestran)
+        const mainReasons = [
+            "Tu sonrisa ilumina mis días más oscuros",
+            "Tu risa es mi sonido favorito en el mundo",
+            "Eres mi mejor amiga y confidente",
+            "Me haces sentir amado y valorado",
+            "Tu paciencia es infinita conmigo",
+            "Eres increíblemente inteligente",
+            "Tu bondad con todos me inspira",
+            "Tienes el abrazo más reconfortante",
+            "Tu voz me calma cuando estoy ansioso",
+            "Eres bella por dentro y por fuera",
+            "Me apoyas en todos mis sueños",
+            "Sabes hacerme reír en cualquier momento",
+            "Eres mi lugar seguro",
+            "Tu determinación me motiva",
+            "Cocinas delicioso (o lo intentas con amor)",
+            "Eres cariñosa incluso cuando estás cansada",
+            "Tienes un corazón enorme",
+            "Me entiendes como nadie más",
+            "Eres mi compañera perfecta de aventuras",
+            "Tu optimismo me contagia",
+            "Eres fuerte cuando yo soy débil",
+            "Me haces querer ser mejor persona",
+            "Eres hermosa cuando duermes",
+            "Tu pasión por lo que amas me inspira",
+            "Eres única e irremplazable",
+            "Me perdonas cuando la cago",
+            "Bailas conmigo aunque no sepas",
+            "Eres mi hogar donde sea que estés",
+            "Tu amor me da fuerzas cada día",
+            "Eres la mejor decisión que he tomado",
+            "Me escuchas con atención",
+            "Tu olor es mi favorito",
+            "Eres mi compañera de vida soñada",
+            "Haces que los días malos sean mejores",
+            "Tu presencia me da paz",
+            "Eres increíblemente talentosa",
+            "Me cuidas cuando estoy enfermo",
+            "Tu creatividad me sorprende",
+            "Eres la persona más especial que conozco",
+            "Tus besos son mágicos",
+            "Me aceptas tal como soy",
+            "Eres mi mejor apoyo",
+            "Tu mirada me derrite",
+            "Eres mi persona favorita",
+            "Me das los mejores consejos",
+            "Eres hermosa sin maquillaje",
+            "Tu amor es incondicional",
+            "Me haces sentir completo",
+            "Eres mi sueño hecho realidad",
+            "Tu felicidad es mi felicidad"
+        ];
+
+        // Generador infinito de razones románticas
+        const reasonParts = {
+            starters: [
+                "La forma en que",
+                "Cuando",
+                "Me encanta que",
+                "Adoro cómo",
+                "Es increíble que",
+                "Me fascina cuando",
+                "Amo que",
+                "Es mágico cómo",
+                "Me derrite cuando",
+                "Es hermoso que",
+                "Me hace feliz que",
+                "Es especial cómo"
+            ],
+            actions: [
+                "me miras",
+                "sonríes",
+                "me abrazas",
+                "ríes",
+                "me hablas",
+                "me escuchas",
+                "me entiendes",
+                "me cuidas",
+                "me apoyas",
+                "me sorprendes",
+                "me inspiras",
+                "me acompañas",
+                "bailas",
+                "cocinas",
+                "cantas",
+                "duermes a mi lado",
+                "me tomas la mano",
+                "me besas"
+            ],
+            feelings: [
+                "me hace sentir en las nubes",
+                "llena mi corazón de amor",
+                "me hace olvidar todo lo malo",
+                "ilumina mi mundo entero",
+                "me da paz y tranquilidad",
+                "me hace el hombre más feliz",
+                "me recuerda lo afortunado que soy",
+                "me hace creer en la magia",
+                "hace que todo valga la pena",
+                "me da fuerzas para todo",
+                "me hace sentir completo",
+                "es mi razón de ser feliz"
+            ],
+            qualities: [
+                "tu alegría contagiosa",
+                "tu bondad infinita",
+                "tu hermosa energía",
+                "tu increíble personalidad",
+                "tu manera de ser",
+                "tu forma de amarme",
+                "tu dulzura",
+                "tu fortaleza",
+                "tu inteligencia",
+                "tu sentido del humor",
+                "tu honestidad",
+                "tu valentía",
+                "tu ternura",
+                "tu pasión"
+            ],
+            simple: [
+                "Eres perfecta tal como eres",
+                "Haces de cada día algo especial",
+                "Eres mi inspiración constante",
+                "Contigo todo es mejor",
+                "Eres mi persona favorita en el universo",
+                "Iluminas mi vida cada día",
+                "Eres mi definición de felicidad",
+                "Haces que el amor sea fácil",
+                "Eres todo lo que necesito",
+                "Mi vida tiene sentido contigo"
+            ]
+        };
+
+        let currentReasonsCount = 0;
+        const reasonsPerLoad = 12;
+        let generatedReasons = [];
+
+        function generateRandomReason() {
+            const rand = Math.random();
+            
+            if (rand < 0.4) {
+                // Razón tipo: "La forma en que [acción] [sentimiento]"
+                const starter = reasonParts.starters[Math.floor(Math.random() * reasonParts.starters.length)];
+                const action = reasonParts.actions[Math.floor(Math.random() * reasonParts.actions.length)];
+                const feeling = reasonParts.feelings[Math.floor(Math.random() * reasonParts.feelings.length)];
+                return `${starter} ${action} ${feeling}`;
+            } else if (rand < 0.7) {
+                // Razón tipo: "[Cualidad] es algo que me enamora cada día"
+                const quality = reasonParts.qualities[Math.floor(Math.random() * reasonParts.qualities.length)];
+                const endings = [
+                    "es algo que me enamora cada día",
+                    "es una de las cosas que más amo de ti",
+                    "hace que te ame más cada día",
+                    "es única y especial",
+                    "me hace sentir afortunado de tenerte"
+                ];
+                const ending = endings[Math.floor(Math.random() * endings.length)];
+                return `${quality.charAt(0).toUpperCase() + quality.slice(1)} ${ending}`;
+            } else {
+                // Razón simple directa
+                return reasonParts.simple[Math.floor(Math.random() * reasonParts.simple.length)];
+            }
+        }
+
+        function addReasonToGrid(reasonText, index) {
+            const grid = document.getElementById('reasonsGrid');
+            const reasonItem = document.createElement('div');
+            reasonItem.className = 'reason-item';
+            reasonItem.style.animationDelay = `${(index % reasonsPerLoad) * 0.1}s`;
+            
+            reasonItem.innerHTML = `
+                <div class="number">${currentReasonsCount + 1}</div>
+                <div class="text">${reasonText}</div>
+            `;
+
+            reasonItem.addEventListener('click', function() {
+                createConfetti(
+                    this.getBoundingClientRect().left + this.offsetWidth / 2,
+                    this.getBoundingClientRect().top + this.offsetHeight / 2
+                );
+                this.style.background = 'linear-gradient(135deg, #ff9a9e, #fad0c4)';
+                this.style.color = 'white';
+                setTimeout(() => {
+                    this.style.background = '';
+                    this.style.color = '';
+                }, 1000);
+            });
+
+            grid.appendChild(reasonItem);
+            currentReasonsCount++;
+            
+            // Actualizar el contador
+            updateReasonCounter();
+        }
+
+        function updateReasonCounter() {
+            const counter = document.getElementById('reasonCounter');
+            const counterText = document.getElementById('counterText');
+            const badge = document.getElementById('containerBadge');
+            
+            if (currentReasonsCount > 0) {
+                counter.classList.add('show');
+                counterText.textContent = `${currentReasonsCount} ${currentReasonsCount === 1 ? 'razón' : 'razones'}`;
+                
+                // Actualizar badge del contenedor
+                if (currentReasonsCount >= 100) {
+                    badge.innerHTML = `🔥 ${currentReasonsCount} razones y contando...`;
+                } else if (currentReasonsCount >= 50) {
+                    badge.innerHTML = `✨ ${currentReasonsCount} razones hasta ahora`;
+                } else if (currentReasonsCount > 12) {
+                    badge.innerHTML = `💕 ${currentReasonsCount} razones (haz scroll)`;
+                } else {
+                    badge.innerHTML = `📜 Caja de Razones`;
+                }
+                
+                // Cambiar emoji según el número
+                const emoji = counter.querySelector('.emoji');
+                if (currentReasonsCount >= 200) {
+                    emoji.textContent = '🔥';
+                } else if (currentReasonsCount >= 100) {
+                    emoji.textContent = '✨';
+                } else if (currentReasonsCount >= 50) {
+                    emoji.textContent = '💖';
+                } else {
+                    emoji.textContent = '💕';
+                }
+            }
+        }
+
+        function loadMoreReasons() {
+            const button = document.querySelector('.load-more-btn');
+            
+            // Primero cargar las razones principales
+            if (currentReasonsCount < mainReasons.length) {
+                const start = currentReasonsCount;
+                const end = Math.min(start + reasonsPerLoad, mainReasons.length);
+                
+                for (let i = start; i < end; i++) {
+                    addReasonToGrid(mainReasons[i], i - start);
+                }
+
+                // Cambiar el texto del botón cuando se acaban las principales
+                if (currentReasonsCount >= mainReasons.length) {
+                    button.innerHTML = '✨ Generar Más Razones (¡Son Infinitas!) ✨';
+                    showNotification('💝 Las razones escritas se acabaron... ¡pero puedo generar infinitas más!');
+                    
+                    setTimeout(() => {
+                        createConfetti(window.innerWidth / 2, window.innerHeight / 2);
+                    }, 500);
+                }
+            } else {
+                // Generar razones infinitas
+                for (let i = 0; i < reasonsPerLoad; i++) {
+                    let newReason;
+                    let attempts = 0;
+                    
+                    // Intentar generar una razón única (evitar duplicados recientes)
+                    do {
+                        newReason = generateRandomReason();
+                        attempts++;
+                    } while (generatedReasons.includes(newReason) && attempts < 10);
+                    
+                    generatedReasons.push(newReason);
+                    
+                    // Mantener solo las últimas 50 en memoria para evitar duplicados
+                    if (generatedReasons.length > 50) {
+                        generatedReasons.shift();
+                    }
+                    
+                    addReasonToGrid(newReason, i);
+                }
+
+                // Actualizar el mensaje del botón
+                if (currentReasonsCount > 100) {
+                    button.innerHTML = `❤️ Más Razones (Ya van ${currentReasonsCount}... ¡y contando!) ❤️`;
+                }
+                
+                if (currentReasonsCount > 200) {
+                    button.innerHTML = '🔥 ¿Ves? ¡Te dije que eran INFINITAS! 🔥';
+                }
+                
+                // Mostrar mensajes especiales en hitos
+                if (currentReasonsCount === 100) {
+                    showNotification('🎉 ¡100 razones! Y esto es solo el comienzo...');
+                    for (let i = 0; i < 5; i++) {
+                        setTimeout(() => {
+                            createConfetti(Math.random() * window.innerWidth, Math.random() * window.innerHeight / 2);
+                        }, i * 300);
+                    }
+                }
+                
+                if (currentReasonsCount === 200) {
+                    showNotification('🔥 ¡200 razones! ¿Sigues dudando que son infinitas?');
+                    for (let i = 0; i < 8; i++) {
+                        setTimeout(() => {
+                            createConfetti(Math.random() * window.innerWidth, Math.random() * window.innerHeight / 2);
+                        }, i * 200);
+                    }
+                }
+                
+                if (currentReasonsCount === 300) {
+                    showNotification('💫 ¡300 razones! Mi amor por ti no tiene límites');
+                }
+            }
+
+            // Scroll suave a las nuevas razones dentro del contenedor
+            setTimeout(() => {
+                const wrapper = document.getElementById('reasonsScrollWrapper');
+                const grid = document.getElementById('reasonsGrid');
+                const lastReason = grid.lastElementChild;
+                
+                if (lastReason && wrapper) {
+                    // Calcular posición relativa dentro del contenedor
+                    const containerTop = grid.offsetTop;
+                    const elementTop = lastReason.offsetTop;
+                    const scrollPosition = elementTop - containerTop - wrapper.clientHeight / 2 + lastReason.offsetHeight / 2;
+                    
+                    wrapper.scrollTo({
+                        top: scrollPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }, 200);
+        }
+
+        // Cargar las primeras razones al inicio
+        loadMoreReasons();
+
+        // ==================== SISTEMA DE CUPONES ====================
+        let selectedCouponData = null;
+
+        function selectCoupon(type, icon, title, description) {
+            // Guardar datos del cupón seleccionado
+            selectedCouponData = {
+                type: type,
+                icon: icon,
+                title: title,
+                description: description
+            };
+
+            // Actualizar visual de cupón seleccionado
+            document.querySelectorAll('.coupon-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+
+            // Crear confetti
+            createConfetti(
+                event.currentTarget.getBoundingClientRect().left + event.currentTarget.offsetWidth / 2,
+                event.currentTarget.getBoundingClientRect().top + event.currentTarget.offsetHeight / 2
+            );
+
+            // Esperar un momento y abrir modal
+            setTimeout(() => {
+                openCalendarModal();
+            }, 500);
+        }
+
+        function openCalendarModal() {
+            if (!selectedCouponData) return;
+
+            const modal = document.getElementById('calendarModal');
+            const couponIcon = document.getElementById('couponIcon');
+            const couponTitle = document.getElementById('couponTitle');
+
+            couponIcon.textContent = selectedCouponData.icon;
+            couponTitle.textContent = selectedCouponData.title;
+
+            // Establecer fecha mínima como hoy
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateInput').setAttribute('min', today);
+            
+            // Limpiar campos
+            document.getElementById('dateInput').value = '';
+            document.getElementById('timeInput').value = '';
+            document.getElementById('notesInput').value = '';
+
+            modal.classList.add('active');
+            
+            // Confetti al abrir
+            setTimeout(() => {
+                createConfetti(window.innerWidth / 2, window.innerHeight / 2);
+            }, 300);
+        }
+
+        function closeCalendarModal() {
+            const modal = document.getElementById('calendarModal');
+            modal.classList.remove('active');
+        }
+
+        async function confirmDate() {
+            const dateInput = document.getElementById('dateInput').value;
+            const timeInput = document.getElementById('timeInput').value;
+            const notesInput = document.getElementById('notesInput').value;
+
+            if (!dateInput || !timeInput) {
+                showNotification('⚠️ Por favor selecciona fecha y hora');
+                
+                // Hacer que los campos requeridos parpadeen
+                if (!dateInput) {
+                    document.getElementById('dateInput').style.borderColor = '#d63031';
+                    setTimeout(() => {
+                        document.getElementById('dateInput').style.borderColor = '';
+                    }, 2000);
+                }
+                if (!timeInput) {
+                    document.getElementById('timeInput').style.borderColor = '#d63031';
+                    setTimeout(() => {
+                        document.getElementById('timeInput').style.borderColor = '';
+                    }, 2000);
+                }
+                return;
+            }
+
+            if (!selectedCouponData) {
+                showNotification('⚠️ Error: No hay cupón seleccionado');
+                return;
+            }
+
+            // Validar que la fecha no sea en el pasado
+            const selectedDateTime = new Date(dateInput + 'T' + timeInput);
+            const now = new Date();
+            
+            if (selectedDateTime < now) {
+                showNotification('⚠️ La fecha no puede ser en el pasado');
+                document.getElementById('dateInput').style.borderColor = '#d63031';
+                setTimeout(() => {
+                    document.getElementById('dateInput').style.borderColor = '';
+                }, 2000);
+                return;
+            }
+
+            // Deshabilitar botón mientras se procesa
+            const confirmBtn = document.querySelector('.confirm-btn');
+            confirmBtn.disabled = true;
+            confirmBtn.textContent = '⏳ Enviando invitación...';
+
+            // Confetti de celebración
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createConfetti(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight / 2
+                    );
+                }, i * 150);
+            }
+
+            try {
+                // Preparar datos para enviar al Google Apps Script
+                const datos = {
+                    titulo: selectedCouponData.title,
+                    descripcion: selectedCouponData.description,
+                    icon: selectedCouponData.icon,
+                    fecha: dateInput,
+                    hora: timeInput,
+                    notas: notesInput || '',
+                    emailOrganizador: emailOrganizador,
+                    emailInvitado: emailInvitado
+                };
+
+                console.log('📤 Enviando datos al servidor:', datos);
+
+                // Convertir a URLSearchParams (más compatible con Google Apps Script)
+                const formBody = new URLSearchParams(datos);
+
+                // Enviar al Google Apps Script
+                console.log('🌐 Llamando a:', APPS_SCRIPT_URL);
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: formBody.toString(),
+                    redirect: 'follow'
+                });
+
+                console.log('📥 Respuesta recibida:', response.status, response.statusText);
+
+                // Intentar parsear como JSON
+                const responseText = await response.text();
+                console.log('📄 Texto de respuesta:', responseText);
+                
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                    console.log('✅ JSON parseado:', result);
+                } catch (e) {
+                    console.error('❌ Error al parsear JSON:', e);
+                    console.error('Respuesta recibida:', responseText);
+                    throw new Error('El servidor no devolvió un JSON válido: ' + responseText.substring(0, 100));
+                }
+
+                // Rehabilitar botón
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = '💌 Confirmar y Enviar 💌';
+
+                if (result.success) {
+                    // Cerrar el modal de calendario
+                    closeCalendarModal();
+
+                    // Mostrar confetti de éxito
+                    for (let i = 0; i < 20; i++) {
+                        setTimeout(() => {
+                            createConfetti(
+                                Math.random() * window.innerWidth,
+                                Math.random() * window.innerHeight
+                            );
+                        }, i * 100);
+                    }
+
+                    // Formatear fecha para mostrar
+                    const fechaFormateada = new Date(dateInput).toLocaleDateString('es-GT', { 
+                        weekday: 'long', 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric' 
+                    });
+
+                    // Crear modal de éxito
+                    const successModal = document.createElement('div');
+                    successModal.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: rgba(0,0,0,0.9);
+                        z-index: 9999;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        animation: fadeIn 0.3s ease;
+                    `;
+
+                    successModal.innerHTML = `
+                        <div style="
+                            background: white;
+                            border-radius: 20px;
+                            padding: 40px;
+                            max-width: 600px;
+                            width: 90%;
+                            text-align: center;
+                            animation: zoomIn 0.3s ease;
+                        ">
+                            <div style="font-size: 4em; margin-bottom: 20px;">🎉</div>
+                            <h2 style="color: #27ae60; font-size: 2em; margin-bottom: 20px;">
+                                ¡Invitación Enviada!
+                            </h2>
+                            <div style="
+                                background: linear-gradient(135deg, #f0fff4, #d4edda);
+                                padding: 25px;
+                                border-radius: 15px;
+                                margin-bottom: 25px;
+                                border-left: 4px solid #27ae60;
+                            ">
+                                <p style="color: #2d3436; font-size: 1.1em; margin: 0; line-height: 1.6;">
+                                    <strong>${selectedCouponData.icon} ${selectedCouponData.title}</strong><br>
+                                    📅 ${fechaFormateada}<br>
+                                    ⏰ ${timeInput}
+                                </p>
+                            </div>
+                            <div style="
+                                background: #f8f9fa;
+                                padding: 20px;
+                                border-radius: 10px;
+                                margin-bottom: 25px;
+                                text-align: left;
+                            ">
+                               <h3 style="color: #27ae60; font-size: 1.3em; margin-bottom: 15px;">
+                                    💝 ¡Perfecto! Nuestra cita está programada
+                                </h3>
+                                <ul style="color: #2d3436; line-height: 2; margin: 0; padding-left: 25px; list-style: none;">
+                                    <li>📅 Ya lo tengo anotado en mi calendario (no lo voy a olvidar, te lo prometo)</li>
+                                    <li>✉️ Revisa tu correo, ahí te llegó la invitación</li>
+                                    <li>💬 Solo dime si puedes, si quizás, o si prefieres otro día</li>
+                                </ul>
+                            </div>
+                            <div style="
+                                background: linear-gradient(135deg, #fff5f5, #ffe8e8);
+                                padding: 15px;
+                                border-radius: 10px;
+                                margin-bottom: 20px;
+                                border-left: 4px solid #d63031;
+                            ">
+                                <p style="color: #2d3436; font-size: 0.95em; margin: 0; line-height: 1.5;">
+                                    <strong>💡 Siguiente paso:</strong> Revisa tu correo (${emailInvitado}) para ver la invitación de calendario con los botones de respuesta.
+                                </p>
+                            </div>
+                            <button onclick="this.parentElement.parentElement.remove();" style="
+                                width: 100%;
+                                background: linear-gradient(135deg, #27ae60, #2ecc71);
+                                color: white;
+                                border: none;
+                                padding: 18px;
+                                border-radius: 50px;
+                                font-size: 1.3em;
+                                font-weight: bold;
+                                cursor: pointer;
+                                transition: all 0.3s ease;
+                            " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 10px 25px rgba(39,174,96,0.4)';" onmouseout="this.style.transform=''; this.style.boxShadow='';">
+                                ✅ ¡Perfecto, Entendido!
+                            </button>
+                        </div>
+                    `;
+
+                    document.body.appendChild(successModal);
+
+                    // Limpiar formulario
+                    limpiarFormularioCupon();
+
+                } else {
+                    // Mostrar error detallado
+                    const errorMsg = result.message || result.error || 'No se pudo crear la invitación';
+                    showNotification('❌ Error del servidor: ' + errorMsg);
+                    console.error('❌ Error del servidor:', result);
+                    console.error('📋 Detalles completos:', JSON.stringify(result, null, 2));
+                    
+                    // Modal con más información sobre el error
+                    alert('⚠️ ERROR DEL SERVIDOR\n\n' +
+                          'Mensaje: ' + errorMsg + '\n\n' +
+                          'Por favor revisa la consola (F12) para más detalles.\n' +
+                          'Verifica que el Google Apps Script esté configurado correctamente.');
+                }
+
+            } catch (error) {
+                // Rehabilitar botón en caso de error
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = '💌 Confirmar y Enviar 💌';
+
+                console.error('❌ ERROR COMPLETO:', error);
+                console.error('📋 Stack trace:', error.stack);
+                
+                // Mensaje más detallado según el tipo de error
+                let errorMessage = error.message;
+                if (error.message.includes('Failed to fetch')) {
+                    errorMessage = 'No se pudo conectar con el servidor. Verifica:\n' +
+                                  '1. Tu conexión a internet\n' +
+                                  '2. Que el APPS_SCRIPT_URL sea correcto\n' +
+                                  '3. Que el script esté publicado como "Anyone"';
+                } else if (error.message.includes('JSON')) {
+                    errorMessage = 'El servidor devolvió una respuesta inválida.\n' +
+                                  'Revisa la consola para ver qué devolvió.';
+                }
+                
+                showNotification('❌ Error: ' + errorMessage);
+                alert('⚠️ ERROR DE CONEXIÓN\n\n' + errorMessage + '\n\nRevisa la consola (F12) para más detalles.');
+            }
+        }
+
+        function limpiarFormularioCupon() {
+            // Quitar selección del cupón
+            document.querySelectorAll('.coupon-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Limpiar campos
+            document.getElementById('dateInput').value = '';
+            document.getElementById('timeInput').value = '';
+            document.getElementById('notesInput').value = '';
+            
+            selectedCouponData = null;
+        }
+
+        // Cerrar modal al hacer click fuera
+        document.getElementById('calendarModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCalendarModal();
+            }
+        });
+
+        // ==================== CONTROL DEL SCROLL DE RAZONES ====================
+        const reasonsScrollWrapper = document.getElementById('reasonsScrollWrapper');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+
+        // Ocultar indicador de scroll cuando el usuario hace scroll
+        let hasScrolled = false;
+        reasonsScrollWrapper.addEventListener('scroll', function() {
+            if (!hasScrolled && this.scrollTop > 50) {
+                hasScrolled = true;
+                scrollIndicator.classList.add('hidden');
+            }
+
+            // Detectar si llegó al final del scroll
+            const scrolledToBottom = this.scrollHeight - this.scrollTop <= this.clientHeight + 50;
+            
+            if (scrolledToBottom && currentReasonsCount > 12) {
+                // Pequeño efecto visual cuando llega al final
+                this.style.borderBottom = '3px solid #d63031';
+                setTimeout(() => {
+                    this.style.borderBottom = '';
+                }, 1000);
+            }
+        });
+
+        // ==================== SCROLL REVEAL ====================
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal(); // Ejecutar al cargar
+
+        // ==================== EFECTO PARALLAX ====================
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.phrase-card');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            cards.forEach((card, index) => {
+                const speedX = (index % 2 === 0 ? 1 : -1) * 5;
+                const speedY = (index % 2 === 0 ? -1 : 1) * 5;
+                const currentTransform = card.style.transform || '';
+                
+                if (!currentTransform.includes('translateY(-10px)')) {
+                    card.style.transform = `translateX(${x * speedX}px) translateY(${y * speedY}px)`;
+                }
+            });
+        });
+
+        // ==================== EFECTO DE ESCRITURA ====================
+        window.addEventListener('load', () => {
+            const header = document.querySelector('.header h1');
+            header.style.display = 'inline-block';
+            header.classList.add('typewriter');
+            
+            setTimeout(() => {
+                header.style.borderRight = 'none';
+            }, 3000);
+        });
+
+        // ==================== ANIMACIONES ALEATORIAS ====================
+        setInterval(() => {
+            const cards = document.querySelectorAll('.phrase-card');
+            const randomCard = cards[Math.floor(Math.random() * cards.length)];
+            
+            randomCard.style.transform = 'scale(1.05)';
+            randomCard.style.boxShadow = '0 15px 40px rgba(214, 48, 49, 0.4)';
+            
+            setTimeout(() => {
+                randomCard.style.transform = '';
+                randomCard.style.boxShadow = '';
+            }, 1000);
+        }, 5000);
+
+        // ==================== MENSAJE EN CONSOLA ====================
+        console.log('%c¡Hola mi amor! 💕', 'color: #d63031; font-size: 24px; font-weight: bold;');
+        console.log('%cEsta página fue hecha con todo mi cariño para ti ❤️', 'color: #ff7675; font-size: 16px;');
+        console.log('%cCada detalle, cada línea de código, cada animación... todo pensado en ti 💝', 'color: #fab1a0; font-size: 14px;');
+
+        // ==================== MENSAJE DE BIENVENIDA ====================
+        setTimeout(() => {
+            showNotification('💕 ¡Bienvenida mi amor!');
+        }, 1000);
+
+        // ==================== EASTER EGG ====================
+        let clickCount = 0;
+        document.querySelector('.header h1').addEventListener('click', () => {
+            clickCount++;
+            if (clickCount >= 3) {
+                createConfetti(window.innerWidth / 2, 100);
+                showRandomMessage();
+                clickCount = 0;
+            }
+        });
+
+        // ==================== EFECTOS DE SONIDO (simulados) ====================
+        function playClickSound() {
+            // Aquí puedes agregar sonidos reales si lo deseas
+            const beep = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYHGGm98OScTgwOUKXh8LRgGgU2jdTxx3YpBSh+yO3dkj4LElyx6OyrWBUIRp3e8bxrIAUqf8rx2Ik2Bxhpu+3mnEwLE0+j4O+zXhoFN47U8cd2KgUof8jt3JI+CxJctejsq1gVCEad3vG8ayAFK3/K8diJNgcYabvt5pxMCxNPo+Dvs14aBTeO1PHHdioFKH/I7dySPgsRXLPo7KtYFQhGnd7xvGsgBSt/yvHYiTYHGGm77eacTAsTT6Pg77NeGgU3jtTxx3YqBSh/yO3ckj4LEVyz6OyrWBUIRp3e8bxrIAUrfsrx2Ik2Bxhpu+3mnEwLE0+j4O+zXhoFN47U8cd2KgUof8jt3JI+CxJctejsq1gVCEad3vG8ayAFK3/K8diJNgcYabvt5pxMCxNPo+Dvs14aBTeO1PHHdioFKH/I7dySPgsRXLXo7KtYFQhGnd7xvGsgBSt/yvHYiTYHGGm77eacTAsTT6Pg77NeGgU3jtTxx3YqBSh/yO3ckj4LEVy16OyrWBUIRp3e8bxrIAUrfsrx2Ik2Bxhpu+3mnEwLE0+j4O+zXhoFN47U8cd2KgUof8jt3JI+CxFctejsq1gVCEad3vG8ayAFK3/K8diJNgcYabvt5pxMCxNPo+Dvs14aBTeO1PHHdioFKH/I7dySPgsRXLXo7KtYFQhGnd7xvGsgBSt/yvHYiTYHGGm77eacTAsTT6Pg77NeGgU3jtTxx3YqBSh/yO3ckj4LEVy16OyrWBUIRp3e8bxrIAUrfsrx2Ik2Bxhpu+3mnEwLE0+j4O+zXhoFN47U8cd2KgUof8jt3JI+CxFctejsq1gVCEad3vG8ayAFK3/K8diJNgcYabvt5pxMCxNPo+Dvs14aBTeO1PHHdioFKH/I7dySPgsRXLXo7KtYFQhGnd7xvGsgBSt/yvHYiTYHGGm77eacTAsTT6Pg77NeGgU3jtTxx3YqBSh/yO3ckj4LEVy16OyrWBUIRp3e8bxrIAUrfsrx2Ik2Bxhpu+3mnEwLE0+j4O+zXhoFN47U8cd2KgUof8jt3JI+CxFctejsq1gVCEad3vG8ayAFK3/K8diJNgcYabvt5pxMCxNPo+Dvs14aBTeO1PHHdioFKH/I7dyS');
+        }
+
+        // Agregar clase reveal a elementos que deben animarse al hacer scroll
+        document.querySelectorAll('.phrase-card').forEach(card => {
+            card.classList.add('reveal');
+        });
+    </script>
+</body>
+</html>
